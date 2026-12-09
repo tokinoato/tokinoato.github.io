@@ -180,12 +180,33 @@
   .form button:hover,.form button:focus-visible{background:#6E747A;color:#fff;border-color:#6E747A}
   .form .note{font-size:13px;color:var(--sub);margin:16px 0 0}
   #out{display:none;margin-top:24px}
+
+  /* 上の帯のパンくず（パソコン幅）と、下に固定する帯（スマホ幅） */
+  .nav{align-items:flex-start}
+  .nav .path{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0;padding:0;list-style:none}
+  .nav .path li{display:flex;align-items:center;gap:14px;margin:0;font-size:11.5px;letter-spacing:.24em;color:var(--sub);line-height:1.9}
+  .nav .path li + li::before{content:"";width:30px;height:1px;background:var(--band-rule)}
+  .nav .path li a{color:var(--sub);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:all .3s}
+  .nav .path li a:hover,.nav .path li a:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
+  .nav .path li:first-child a{font-size:14px;letter-spacing:.3em;color:var(--ink)}
+  .nav .path [aria-current]{color:var(--ink)}
+  .nav a.to{white-space:nowrap;margin-top:2px}
+  .dock{display:none}
+  @media (max-width:600px){
+    .nav .path li + li{display:none}
+    .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,250,249,.94);
+          -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--rule);
+          padding-bottom:env(safe-area-inset-bottom)}
+    .dock a{flex:1;text-align:center;padding:15px 0 14px;font-size:11.5px;letter-spacing:.3em;color:var(--ink);text-decoration:none}
+    .dock a + a{border-left:1px solid var(--rule)}
+    footer{padding-bottom:120px}
+  }
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="サイト内">
-  <a class="brand" href="/">トキノアト</a>
+  <ol class="path"><li><a href="/">トキノアト</a></li><li><a href="/#photography" lang="en">Photography</a></li><li aria-current="page">県外から依頼する方へ</li></ol>
   <a class="to" href="#contact">相談する</a>
 </nav>
 
@@ -247,6 +268,8 @@
   </div></section>
 
 </main>
+
+<nav class="dock" aria-label="移動"><a href="/" lang="en">HOME</a><a href="/request/">相談する</a></nav>
 
 <footer class="tone">
   <p class="fnav"><a href="/about/">運営者情報</a><span class="sep" aria-hidden="true">／</span><a href="/privacy/">個人情報の取り扱い</a><span class="sep" aria-hidden="true">／</span><a href="/guide/estimate/">見積もりの考え方</a></p>

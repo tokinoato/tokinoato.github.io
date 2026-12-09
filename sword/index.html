@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>日本刀・刀剣の撮影を依頼する方へ｜刀身・刀装具の記録撮影｜トキノアト</title>
+<title>日本刀の撮影｜刀身・刀装具の記録撮影を依頼する方へ｜トキノアト</title>
 <meta name="description" content="刀剣商、美術館・博物館、所蔵家の方に向けた、日本刀の記録撮影のご案内。刀身（刃文、地鉄、鋒・帽子、茎・銘）と、拵・刀装具（鐔、縁頭、小柄、笄、はばき）の撮影。図録・書籍への掲載、販売のための写真、所蔵品の記録に。お預かりしての撮影と、ご指定の場所へ伺う撮影に対応。トキノアト（代表 高田ナオキ／APA正会員）。">
 <link rel="canonical" href="https://tokinoato.com/sword/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -11,7 +11,7 @@
 <meta property="og:locale" content="ja_JP">
 <meta property="og:site_name" content="トキノアト">
 <meta property="og:url" content="https://tokinoato.com/sword/">
-<meta property="og:title" content="日本刀・刀剣の撮影を依頼する方へ｜刀身・刀装具の記録撮影｜トキノアト">
+<meta property="og:title" content="日本刀の撮影｜刀身・刀装具の記録撮影を依頼する方へ｜トキノアト">
 <meta property="og:description" content="刀剣商、美術館・博物館、所蔵家の方に向けた、日本刀の記録撮影のご案内。刀身（刃文、地鉄、鋒・帽子、茎・銘）と、拵・刀装具（鐔、縁頭、小柄、笄、はばき）の撮影。図録・書籍への掲載、販売のための写真、所蔵品の記録に。お預かりしての撮影と、ご指定の場所へ伺う撮影に対応。トキノアト（代表 高田ナオキ／APA正会員）。">
 <meta property="og:image" content="https://tokinoato.com/ogp_top.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
   {
    "@type": "Service",
    "@id": "https://tokinoato.com/sword/#service",
-   "name": "日本刀・刀剣の記録撮影（刀身・刀装具）",
+   "name": "日本刀の撮影（刀身・刀装具の記録撮影）",
    "serviceType": "日本刀撮影",
    "description": "刀剣商、美術館・博物館、所蔵家に向けた日本刀の記録撮影。刀身（刃文、地鉄、鋒・帽子、茎・銘）と、拵・刀装具（鐔、縁頭、小柄、笄、はばき）を撮影する。図録・書籍への掲載、販売のための写真、所蔵品の記録に使う。預かっての撮影と、指定の場所へ伺う撮影の両方に対応する。",
    "provider": {"@id": "https://tokinoato.com/#business"},
@@ -36,7 +36,7 @@
    "@type": "BreadcrumbList",
    "itemListElement": [
     {"@type": "ListItem", "position": 1, "name": "トキノアト", "item": "https://tokinoato.com/"},
-    {"@type": "ListItem", "position": 2, "name": "日本刀・刀剣の撮影を依頼する方へ", "item": "https://tokinoato.com/sword/"}
+    {"@type": "ListItem", "position": 2, "name": "日本刀の撮影", "item": "https://tokinoato.com/sword/"}
    ]
   }
  ]
@@ -165,12 +165,33 @@
   .form button:hover,.form button:focus-visible{background:#6E747A;color:#fff;border-color:#6E747A}
   .form .note{font-size:13px;color:var(--sub);margin:16px 0 0}
   #out{display:none;margin-top:24px}
+
+  /* 上の帯のパンくず（パソコン幅）と、下に固定する帯（スマホ幅） */
+  .nav{align-items:flex-start}
+  .nav .path{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0;padding:0;list-style:none}
+  .nav .path li{display:flex;align-items:center;gap:14px;margin:0;font-size:11.5px;letter-spacing:.24em;color:var(--sub);line-height:1.9}
+  .nav .path li + li::before{content:"";width:30px;height:1px;background:var(--band-rule)}
+  .nav .path li a{color:var(--sub);text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent;transition:all .3s}
+  .nav .path li a:hover,.nav .path li a:focus-visible{color:var(--ink);border-bottom-color:var(--ink)}
+  .nav .path li:first-child a{font-size:14px;letter-spacing:.3em;color:var(--ink)}
+  .nav .path [aria-current]{color:var(--ink)}
+  .nav a.to{white-space:nowrap;margin-top:2px}
+  .dock{display:none}
+  @media (max-width:600px){
+    .nav .path li + li{display:none}
+    .dock{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(250,250,249,.94);
+          -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--rule);
+          padding-bottom:env(safe-area-inset-bottom)}
+    .dock a{flex:1;text-align:center;padding:15px 0 14px;font-size:11.5px;letter-spacing:.3em;color:var(--ink);text-decoration:none}
+    .dock a + a{border-left:1px solid var(--rule)}
+    footer{padding-bottom:120px}
+  }
 </style>
 </head>
 <body>
 
 <nav class="nav" aria-label="サイト内">
-  <a class="brand" href="/">トキノアト</a>
+  <ol class="path"><li><a href="/">トキノアト</a></li><li><a href="/#photography" lang="en">Photography</a></li><li aria-current="page">日本刀の撮影</li></ol>
   <a class="to" href="#contact">相談する</a>
 </nav>
 
@@ -178,8 +199,8 @@
 
   <header class="hero">
     <p class="who">刀剣商・美術館・博物館・所蔵家の方へ</p>
-    <h1>日本刀の記録撮影</h1>
-    <p class="sub">刀身と刀装具の撮影を承ります。</p>
+    <h1>日本刀の撮影</h1>
+    <p class="sub">刀身と刀装具の記録撮影を承ります。</p>
     <p class="go"><a class="mail" href="/request/">撮影の相談をする</a></p>
   </header>
 
@@ -233,6 +254,8 @@
   </div></section>
 
 </main>
+
+<nav class="dock" aria-label="移動"><a href="/" lang="en">HOME</a><a href="/request/">相談する</a></nav>
 
 <footer>
   <p class="fnav"><a href="/about/">運営者情報</a><span class="sep" aria-hidden="true">／</span><a href="/privacy/">個人情報の取り扱い</a><span class="sep" aria-hidden="true">／</span><a href="/guide/estimate/">見積もりの考え方</a></p>
