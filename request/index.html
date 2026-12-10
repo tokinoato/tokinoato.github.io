@@ -161,10 +161,10 @@
   .form legend{padding:0;font-weight:600;color:var(--ink);letter-spacing:.12em;float:left;width:100%;margin:0 0 12px}
   .form legend + *{clear:both}
   .form label.opt{display:inline-block;margin:0 1.2em .4em 0;font-size:14.5px}
-  .form input[type=text],.form input[type=email],.form textarea{width:100%;font:inherit;letter-spacing:.04em;color:var(--ink);background:#fff;
+  .form input[type=text],.form input[type=email],.form textarea,.form select{width:100%;font:inherit;letter-spacing:.04em;color:var(--ink);background:#fff;
       border:1px solid var(--band-rule);padding:10px 12px;border-radius:0}
   .form textarea{min-height:8em;line-height:1.8}
-  .form input:focus-visible,.form textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .form input:focus-visible,.form textarea:focus-visible,.form select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
   .form .actions{padding:32px 0 0;border-top:1px solid var(--rule);text-align:center}
   .form button{font:inherit;font-size:14px;letter-spacing:.12em;cursor:pointer;color:var(--ink);background:#fff;
       border:1px solid var(--ink);padding:16px 40px;margin:0 6px 12px;transition:all .3s ease}
@@ -211,7 +211,15 @@
       </fieldset>
       <fieldset><legend>当日の立ち会い</legend><div><label class="opt"><input type="radio" name="当日の立ち会い" value="する"> する</label><label class="opt"><input type="radio" name="当日の立ち会い" value="しない"> しない</label><label class="opt"><input type="radio" name="当日の立ち会い" value="未定"> 未定</label></div></fieldset>
       <fieldset><legend>ご予算の目安 ＊</legend>
-        <input type="text" name="ご予算の目安" placeholder="例：30万円前後">
+        <select name="ご予算の目安">
+          <option value="">選んでください</option>
+          <option>未定</option>
+          <option>10万円まで</option>
+          <option>10〜30万円</option>
+          <option>30〜50万円</option>
+          <option>50〜100万円</option>
+          <option>100万円以上</option>
+        </select>
       </fieldset>
       <fieldset><legend>ご依頼の状況</legend><div><label class="opt"><input type="radio" name="ご依頼の状況" value="依頼する前提で相談したい"> 依頼する前提で相談したい</label><label class="opt"><input type="radio" name="ご依頼の状況" value="複数の依頼先を検討している"> 複数の依頼先を検討している</label><label class="opt"><input type="radio" name="ご依頼の状況" value="まだ決めていない"> まだ決めていない</label></div></fieldset>
       <fieldset><legend>ご相談の内容</legend>
@@ -251,7 +259,7 @@
     if(!picked('使用用途').length)m.push('使用用途');
     var pl=val('撮影の場所');if(!pl)m.push('撮影の場所');else if(!sane(pl))w.push('撮影の場所');
     var tm=val('希望の時期');if(!tm)m.push('希望の時期');else if(tm.length<2||/^(.)\1+$/.test(tm)||!(letter.test(tm)||digit.test(tm)))w.push('希望の時期');
-    var bu=val('ご予算の目安');if(!bu)m.push('ご予算の目安');else if(!digit.test(bu))w.push('ご予算の目安（金額を数字でご記入ください）');
+    var bu=val('ご予算の目安');if(!bu)m.push('ご予算の目安');
     var t=[];
     if(m.length)t.push('次の項目をご記入ください：'+m.join('、'));
     if(w.length)t.push('次の項目の内容をご確認ください：'+w.join('、'));
