@@ -13,9 +13,10 @@
 <meta property="og:url" content="https://tokinoato.com/request/">
 <meta property="og:title" content="撮影・制作のご相談｜トキノアト">
 <meta property="og:description" content="撮影と制作のご相談。撮るもの、使用用途、場所、時期、ご予算などを入力して送信すると、概算の金額をご返答します。">
-<meta property="og:image" content="https://tokinoato.com/ogp_top.png">
+<meta property="og:image" content="https://tokinoato.com/ogp_top_20261209.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="トキノアト　Photography &amp; Creative Production　時の跡を留め、時の後へ届ける">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -232,6 +233,8 @@
   var ENDPOINT='https://script.google.com/macros/s/AKfycbw2VJRFDuh8SR-kIyAOVVnbX9U7wEu4KH2QzmR3OWqxRFulFbxIPIKOv_Is3jyTJ3pz-A/exec';
   var f=document.getElementById('f'),out=document.getElementById('out'),err=document.getElementById('err'),done=document.getElementById('done'),btn=document.getElementById('sendbtn');
   var order=['お名前','会社名','メールアドレス','WebサイトまたはSNS','撮るもの','使用用途','あわせて頼みたいこと','撮影の場所','希望の時期','当日の立ち会い','ご予算の目安','ご依頼の状況','ご相談の内容'];
+  // どのページから相談フォームに来たか（サイト内はパスだけ、外はホスト名だけ。問い合わせの中身は含まない）
+  var from=(function(){try{var r=document.referrer;if(!r)return '直接';var u=new URL(r);return u.hostname==='tokinoato.com'?u.pathname:u.hostname;}catch(e){return '不明';}})();
   function val(n){var e=f.querySelector('[name="'+n+'"]');return e?e.value.trim():'';}
   function picked(n){var v=[];f.querySelectorAll('[name="'+n+'"]').forEach(function(e){if(e.checked)v.push(e.value);});return v;}
   function get(n){var e=f.querySelector('[name="'+n+'"]');if(!e)return '';return (e.type==='checkbox'||e.type==='radio')?picked(n).join('、'):e.value.trim();}
@@ -262,6 +265,7 @@
   btn.addEventListener('click',function(){
     if(btn.disabled||miss())return;
     var d={hp:val('hp')};order.forEach(function(n){d[n]=get(n);});
+    d['来たページ']=from;
     btn.disabled=true;btn.textContent='送信しています…';err.textContent='';
     fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),redirect:'follow'})
       .then(function(r){return r.json();})
