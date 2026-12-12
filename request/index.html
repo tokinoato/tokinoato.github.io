@@ -173,10 +173,28 @@
   #out{display:none;margin-top:24px}
   .em img{vertical-align:middle}
   .em a.gm{margin-left:1.2em;font-size:12px;letter-spacing:.1em;color:var(--sub);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
+
+  /* メニュー（4つ。英語＋小さい日本語） */
+  .gnav{display:flex;justify-content:flex-end;gap:30px;max-width:44rem;margin:0 auto;padding:22px 24px 0}
+  .gnav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font-size:11.5px;letter-spacing:.22em;line-height:1.5}
+  .gnav a span{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s}
+  .gnav a:hover span,.gnav a:focus-visible span,.gnav a[aria-current] span{border-bottom-color:currentColor}
+  .gnav small{margin-top:3px;font-size:9.5px;letter-spacing:.18em;color:var(--sub)}
+  footer p.fnav a{white-space:nowrap}
+  @media (max-width:600px){
+    .gnav{justify-content:space-between;gap:0;padding:18px 20px 0}
+    .gnav a{font-size:10px;letter-spacing:.13em}
+    .gnav small{font-size:9px;letter-spacing:.08em}
+  }
+
+  .pre{margin:-.4em 0 2.4em;font-size:13.5px;color:var(--sub)}
+  .pre a,.hint a{color:var(--ink)}
+  .hint{margin:.6em 0 0;font-size:12.5px;color:var(--sub);letter-spacing:.06em}
 </style>
 </head>
 <body>
 
+<nav class="gnav" aria-label="メニュー"><a href="/#photography"><span lang="en">PHOTOGRAPHY</span><small>撮影</small></a><a href="/creative/"><span lang="en">CREATIVE</span><small>制作</small></a><a href="/journal/"><span lang="en">JOURNAL</span><small>写真のこと</small></a><a href="/request/" aria-current="true"><span lang="en">CONTACT</span><small>相談する</small></a></nav>
 <nav class="nav" aria-label="サイト内">
   <a class="brand" href="/">トキノアト</a>
 </nav>
@@ -185,6 +203,7 @@
   <div class="page">
     <h1>撮影・制作のご相談</h1>
     <p class="lead">＊の項目はご記入ください。送信すると、控えのメールが自動で届きます。</p>
+    <p class="pre">ご相談の前に：<a href="/guide/estimate/" target="_blank" rel="noopener">撮影の見積もりは、何で決まるか</a>（別の画面で開きます）</p>
 
     <form class="form" id="f" onsubmit="return false">
       <fieldset><legend>お名前 ＊</legend>
@@ -220,6 +239,7 @@
           <option>50〜100万円</option>
           <option>100万円以上</option>
         </select>
+        <p class="hint">迷ったら「未定」で構いません。<a href="/guide/estimate/" target="_blank" rel="noopener">見積もりの考え方</a></p>
       </fieldset>
       <fieldset><legend>ご依頼の状況</legend><div><label class="opt"><input type="radio" name="ご依頼の状況" value="依頼する前提で相談したい"> 依頼する前提で相談したい</label><label class="opt"><input type="radio" name="ご依頼の状況" value="複数の依頼先を検討している"> 複数の依頼先を検討している</label><label class="opt"><input type="radio" name="ご依頼の状況" value="まだ決めていない"> まだ決めていない</label></div></fieldset>
       <fieldset><legend>ご相談の内容</legend>
@@ -297,7 +317,8 @@
 </script>
 
 <footer>
-  <p class="fnav"><a href="/about/">運営者情報</a><span class="sep" aria-hidden="true">／</span><a href="/privacy/">個人情報の取り扱い</a><span class="sep" aria-hidden="true">／</span><a href="/guide/estimate/">見積もりの考え方</a></p>
+  <p class="fnav" style="margin-bottom:.2em"><a href="/commercial-photo/">広告撮影</a><span class="sep" aria-hidden="true">／</span><a href="/nagoya-shoot/">県外からのご依頼</a><span class="sep" aria-hidden="true">／</span><a href="/creative/">会社案内・映像の制作</a><span class="sep" aria-hidden="true">／</span><a href="/artwork/">美術品の撮影</a><span class="sep" aria-hidden="true">／</span><a href="/sword/">日本刀の撮影</a><span class="sep" aria-hidden="true">／</span><a href="/journal/">写真のこと</a></p>
+    <p class="fnav"><a href="/about/">運営者情報</a><span class="sep" aria-hidden="true">／</span><a href="/privacy/">個人情報の取り扱い</a></p>
   <p><a href="/">トキノアト</a></p>
   <p lang="en">Photography &amp; Creative Production</p>
 </footer>

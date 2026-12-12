@@ -272,12 +272,31 @@
   @media (max-width:700px){header.hero{align-items:center;justify-content:flex-end;padding:0 24px 100px;min-height:100vh;min-height:100svh}}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.hnav{animation:appear 1.6s ease-out both}.hdown{animation:appear 1.6s ease-out 1.6s both}.hdown span{animation:hbob 2.4s ease-in-out infinite}}
   @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+  /* メニュー（4つ。英語＋小さい日本語） */
+  .gnav{display:flex;justify-content:flex-end;gap:30px;max-width:44rem;margin:0 auto;padding:22px 24px 0}
+  .gnav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font-size:11.5px;letter-spacing:.22em;line-height:1.5}
+  .gnav a span{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s}
+  .gnav a:hover span,.gnav a:focus-visible span,.gnav a[aria-current] span{border-bottom-color:currentColor}
+  .gnav small{margin-top:3px;font-size:9.5px;letter-spacing:.18em;color:var(--sub)}
+  footer p.fnav a{white-space:nowrap}
+  @media (max-width:600px){
+    .gnav{justify-content:space-between;gap:0;padding:18px 20px 0}
+    .gnav a{font-size:10px;letter-spacing:.13em}
+    .gnav small{font-size:9px;letter-spacing:.08em}
+  }
+
+  .hero .gnav{position:absolute;top:22px;right:28px;z-index:1;max-width:none;margin:0;padding:0;animation:appear 1.6s ease-out both}
+  .hero .gnav a{color:#c3cddc}
+  .hero .gnav small{color:#93a0b5}
+  .hero .gnav a:hover,.hero .gnav a:focus-visible{color:#fff}
+  @media (max-width:600px){.hero .gnav{left:20px;right:20px;top:18px;padding:0}}
 </style>
 </head>
 <body>
   <header class="hero">
     <canvas id="heroc" aria-hidden="true"></canvas>
-    <a class="hnav" href="#h-contact" lang="en">CONTACT</a>
+    <nav class="gnav" aria-label="メニュー"><a href="#photography"><span lang="en">PHOTOGRAPHY</span><small>撮影</small></a><a href="/creative/"><span lang="en">CREATIVE</span><small>制作</small></a><a href="/journal/"><span lang="en">JOURNAL</span><small>写真のこと</small></a><a href="/request/"><span lang="en">CONTACT</span><small>相談する</small></a></nav>
     <div class="htext">
       <h1>トキノアト</h1>
       <p class="what" lang="en"><a href="#photography">Photography</a><span class="amp">&amp;</span><a href="#creative">Creative Production</a></p>
@@ -357,7 +376,8 @@
       <li><a href="https://x.com/naografo" rel="me noopener" target="_blank" aria-label="X（@naografo）"><img src="/img/x.png" width="18" height="18" alt=""></a></li>
       <li><a href="https://note.com/naokitakada" rel="me noopener" target="_blank" aria-label="note（高田ナオキ）" style="background:none"><img src="/img/note.svg" width="44" height="44" alt=""></a></li>
     </ul>
-    <p class="fnav" style="margin-top:2.4em"><a href="/about/">運営者情報</a><span class="sep" aria-hidden="true">／</span><a href="/privacy/">個人情報の取り扱い</a><span class="sep" aria-hidden="true">／</span><a href="/guide/estimate/">見積もりの考え方</a></p>
+    <p class="fnav" style="margin-top:2.4em"><a href="/commercial-photo/">広告撮影</a><span class="sep" aria-hidden="true">／</span><a href="/nagoya-shoot/">県外からのご依頼</a><span class="sep" aria-hidden="true">／</span><a href="/creative/">会社案内・映像の制作</a><span class="sep" aria-hidden="true">／</span><a href="/artwork/">美術品の撮影</a><span class="sep" aria-hidden="true">／</span><a href="/sword/">日本刀の撮影</a><span class="sep" aria-hidden="true">／</span><a href="/journal/">写真のこと</a></p>
+    <p class="fnav"><a href="/about/">運営者情報</a><span class="sep" aria-hidden="true">／</span><a href="/privacy/">個人情報の取り扱い</a></p>
     <p class="mark">トキノアト</p>
   </footer>
 <script>
