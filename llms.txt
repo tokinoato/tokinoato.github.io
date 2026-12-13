@@ -15,8 +15,8 @@
 - 広告撮影（Commercial Photography）：広告、会社案内、Webサイトなどに使う写真の撮影。人物、商品、建築、風景。色補正とレタッチまで手がける。撮影から、生成AIを用いた写真の合成・レタッチ（AIレタッチ）まで一貫して手がける。
 - 美術品撮影（Artwork Photography）：日本刀をはじめとする美術品・文化財の記録撮影。色、形、質感を正確に記録する。
 
-### AI Movie（AIでつくる映像）
-- 15秒・30秒のCM、縦型のSNS動画、採用・会社紹介・学校案内の映像を、企画・シナリオから仕上げまで制作する。
+### AI Movie（AI映像制作）
+- 縦型動画を、企画・シナリオから仕上げまで制作する。
 - 実写の撮影と生成AIを、案件ごとに使い分ける。編集にもAIを用いる。
 - 生成AIを使った箇所は、納品のときに伝える。
 - 撮影のない映像は全国から受ける。
@@ -49,7 +49,7 @@
 
 ## ページ
 - トップ：https://tokinoato.com/
-- AIでつくる映像を依頼する方へ：https://tokinoato.com/ai-movie/
+- AI映像制作を依頼する方へ：https://tokinoato.com/ai-movie/
 - 広告撮影を依頼する方へ：https://tokinoato.com/commercial-photo/
 - 作家・工芸家・ギャラリーの方へ：https://tokinoato.com/artwork/
 - 日本刀の撮影（刀剣商・美術館・博物館・所蔵家の方へ）：https://tokinoato.com/sword/
