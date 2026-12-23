@@ -276,15 +276,15 @@
 
   /* メニュー（4つ。英語＋小さい日本語） */
   .gnav{display:flex;justify-content:flex-end;gap:30px;max-width:44rem;margin:0 auto;padding:22px 24px 0}
-  .gnav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font-size:11.5px;letter-spacing:.22em;line-height:1.5}
+  .gnav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font-size:12.5px;letter-spacing:.18em;line-height:1.5}
   .gnav a span{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s}
   .gnav a:hover span,.gnav a:focus-visible span,.gnav a[aria-current] span{border-bottom-color:currentColor}
-  .gnav small{margin-top:3px;font-size:9.5px;letter-spacing:.18em;color:var(--sub)}
+  .gnav small{margin-top:3px;font-size:11px;letter-spacing:.14em;color:var(--sub)}
   footer p.fnav a{white-space:nowrap}
   @media (max-width:600px){
     .gnav{justify-content:space-between;gap:0;padding:18px 20px 0}
-    .gnav a{font-size:10px;letter-spacing:.13em}
-    .gnav small{font-size:9px;letter-spacing:.08em}
+    .gnav a{font-size:11px;letter-spacing:.06em}
+    .gnav small{font-size:10.5px;letter-spacing:.04em}
   }
 
   .hero .gnav{position:absolute;top:22px;right:28px;z-index:1;max-width:none;margin:0;padding:0;animation:appear 1.6s ease-out both}

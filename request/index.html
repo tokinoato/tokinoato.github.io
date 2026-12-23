@@ -67,14 +67,14 @@
   a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
   .nav{display:flex;justify-content:space-between;align-items:center;gap:16px;
-       max-width:44rem;margin:0 auto;padding:24px}
+       max-width:calc(44rem + 48px);margin:0 auto;padding:24px}
   .nav .brand{font-size:14px;letter-spacing:.3em;text-decoration:none;color:var(--ink)}
   .nav a.to{font-size:12px;letter-spacing:.14em;color:var(--sub);text-decoration:none;
             border-bottom:1px solid var(--rule);padding-bottom:2px}
 
   /* 最初の画面：言うことは1つ */
   .hero{min-height:72vh;display:flex;flex-direction:column;justify-content:center;
-        max-width:44rem;margin:0 auto;padding:40px 24px 72px}
+        max-width:calc(44rem + 48px);margin:0 auto;padding:40px 24px 72px}
   .hero .who{margin:0 0 28px;font-size:12px;letter-spacing:.25em;color:var(--sub)}
   h1{margin:0;font-size:clamp(26px,5vw,40px);font-weight:400;color:var(--ink);
      line-height:1.7;letter-spacing:.14em}
@@ -147,7 +147,7 @@
   footer p.fnav{margin:0 0 1.6em;font-size:12px;letter-spacing:.12em;line-height:2.4}
   .fnav .sep{margin:0 .8em;color:var(--rule)}
   /* 文書のページ（運営者情報・個人情報・読み物） */
-  .page{max-width:44rem;margin:0 auto;padding:40px 24px 96px}
+  .page{max-width:calc(44rem + 48px);margin:0 auto;padding:40px 24px 96px}
   .page h1{font-size:clamp(22px,4vw,30px);margin:0 0 12px}
   .page .lead{margin:0 0 48px;color:var(--sub);font-size:14px}
   .doc h2{margin:56px 0 16px;font-size:17px;font-weight:600;letter-spacing:.14em;line-height:1.8}
@@ -167,6 +167,7 @@
       border:1px solid var(--band-rule);padding:10px 12px;border-radius:0}
   .form textarea{min-height:8em;line-height:1.8}
   .form input:focus-visible,.form textarea:focus-visible,.form select:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  #copybtn{display:block;margin:18px auto 0;padding:4px 2px;width:auto;border:0;border-bottom:1px solid var(--sub);background:none;color:var(--sub);font-size:13px}
   .form .actions{padding:32px 0 0;border-top:1px solid var(--rule);text-align:center}
   .form button{font:inherit;font-size:14px;letter-spacing:.12em;cursor:pointer;color:var(--ink);background:#fff;
       border:1px solid var(--ink);padding:16px 40px;margin:0 6px 12px;transition:all .3s ease}
@@ -177,16 +178,16 @@
   .em a.gm{margin-left:1.2em;font-size:12px;letter-spacing:.1em;color:var(--sub);text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:2px}
 
   /* メニュー（4つ。英語＋小さい日本語） */
-  .gnav{display:flex;justify-content:flex-end;gap:30px;max-width:44rem;margin:0 auto;padding:22px 24px 0}
-  .gnav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font-size:11.5px;letter-spacing:.22em;line-height:1.5}
+  .gnav{display:flex;justify-content:flex-end;gap:30px;max-width:calc(44rem + 48px);margin:0 auto;padding:22px 24px 0}
+  .gnav a{display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);font-size:12.5px;letter-spacing:.18em;line-height:1.5}
   .gnav a span{padding-bottom:3px;border-bottom:1px solid transparent;transition:border-color .3s}
   .gnav a:hover span,.gnav a:focus-visible span,.gnav a[aria-current] span{border-bottom-color:currentColor}
-  .gnav small{margin-top:3px;font-size:9.5px;letter-spacing:.18em;color:var(--sub)}
+  .gnav small{margin-top:3px;font-size:11px;letter-spacing:.14em;color:var(--sub)}
   footer p.fnav a{white-space:nowrap}
   @media (max-width:600px){
     .gnav{justify-content:space-between;gap:0;padding:18px 20px 0}
-    .gnav a{font-size:10px;letter-spacing:.13em}
-    .gnav small{font-size:9px;letter-spacing:.08em}
+    .gnav a{font-size:11px;letter-spacing:.06em}
+    .gnav small{font-size:10.5px;letter-spacing:.04em}
   }
 
   .pre{margin:-.4em 0 2.4em;font-size:13.5px;color:var(--sub)}
@@ -225,7 +226,7 @@
       <fieldset><legend>使用用途 ＊</legend><div><label class="opt"><input type="checkbox" name="使用用途" value="広告"> 広告</label><label class="opt"><input type="checkbox" name="使用用途" value="会社案内"> 会社案内</label><label class="opt"><input type="checkbox" name="使用用途" value="Webサイト"> Webサイト</label><label class="opt"><input type="checkbox" name="使用用途" value="採用"> 採用</label><label class="opt"><input type="checkbox" name="使用用途" value="図録・作品集"> 図録・作品集</label><label class="opt"><input type="checkbox" name="使用用途" value="オンライン販売"> オンライン販売</label><label class="opt"><input type="checkbox" name="使用用途" value="その他"> その他</label></div></fieldset>
       <fieldset><legend>あわせて頼みたいこと</legend><div><label class="opt"><input type="checkbox" name="あわせて頼みたいこと" value="モデル"> モデル</label><label class="opt"><input type="checkbox" name="あわせて頼みたいこと" value="ヘアメイク"> ヘアメイク</label><label class="opt"><input type="checkbox" name="あわせて頼みたいこと" value="スタイリスト"> スタイリスト</label><label class="opt"><input type="checkbox" name="あわせて頼みたいこと" value="スタジオ"> スタジオ</label><label class="opt"><input type="checkbox" name="あわせて頼みたいこと" value="AI映像制作"> AI映像制作</label><label class="opt"><input type="checkbox" name="あわせて頼みたいこと" value="商品撮影の内製化"> 商品撮影の内製化（社内で撮れるように）</label><label class="opt"><input type="checkbox" name="あわせて頼みたいこと" value="合成・レタッチ"> 合成・レタッチ</label></div></fieldset>
       <fieldset><legend>撮影の場所 ＊</legend>
-        <input type="text" name="撮影の場所" placeholder="例：名古屋市内の自社工場">
+        <input type="text" name="撮影の場所" placeholder="例：名古屋市内の自社工場。撮影がない場合は「なし」">
       </fieldset>
       <fieldset><legend>希望の時期 ＊</legend>
         <input type="text" name="希望の時期" placeholder="例：2月中旬、候補が複数あれば複数">
