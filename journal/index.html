@@ -217,16 +217,20 @@
   .jhead{margin:0 0 56px}
   .jhead .en{margin:0;font-size:12px;font-weight:600;letter-spacing:.3em;color:var(--sub)}
   .jhead h1{margin:10px 0 0;font-size:clamp(22px,4.4vw,30px)}
-  .jlist{list-style:none;margin:0;padding:0}
-  .jlist li{border-top:1px solid var(--rule)}
-  .jlist li:last-child{border-bottom:1px solid var(--rule)}
-  .jlist a{display:grid;grid-template-columns:200px 1fr;gap:28px;align-items:center;padding:28px 0;text-decoration:none}
-  .jlist img{display:block;width:100%;height:auto;background:#fff}
-  .jlist time{display:block;font-size:11.5px;letter-spacing:.2em;color:var(--sub)}
+  .jwrap{max-width:calc(72rem + 48px)}
+  .jlist{list-style:none;margin:0;padding:0;display:grid;gap:72px 40px}
+  .jlist a{display:block;text-decoration:none}
+  .jlist .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;overflow:hidden;background:#fff}
+  .jlist .ph img{display:block;width:100%;height:100%;object-fit:cover}
+  .jlist .ph img.fit{object-fit:contain}
+  .jlist .word{background:var(--band);color:var(--sub);font-size:clamp(20px,3vw,30px);letter-spacing:.4em;text-indent:.4em;line-height:1}
+  .jlist .word[lang=en]{font-size:clamp(17px,2.4vw,24px);letter-spacing:.28em;text-indent:.28em}
+  .jlist time{display:block;margin-top:22px;font-size:11.5px;letter-spacing:.2em;color:var(--sub)}
   .jlist b{display:block;margin:6px 0 8px;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:.12em;line-height:1.8}
-  .jlist span{display:block;font-size:13.5px;color:var(--sub);line-height:1.9}
-  .jlist a.noimg{grid-template-columns:1fr}
-  @media (max-width:600px){.jlist a{grid-template-columns:1fr;gap:16px}}
+  .jlist .tx{display:block;font-size:13.5px;color:var(--sub);line-height:1.9}
+  .gnav,.nav{max-width:calc(72rem + 48px)}
+  @media (min-width:761px){.jlist{grid-template-columns:1fr 1fr;gap:80px 40px}.jlist b{font-size:18px}}
+  @media (max-width:600px){.jlist{gap:60px}.jlist .ph{margin:0 -24px}}
   .art h1{margin:0;font-size:clamp(23px,4.6vw,32px);line-height:1.8}
   .art .meta{margin:18px 0 44px;font-size:11.5px;letter-spacing:.2em;color:var(--sub)}
   .art figure{margin:0 0 60px}
@@ -254,24 +258,29 @@
       <h1>写真のこと</h1>
     </div>
     <ul class="jlist">
-      <li><a class="noimg" href="/journal/laowa-24mm-tilt-shift/">
-        <div><time datetime="2026-12-24">2026.12.24</time><b>建物は、なぜまっすぐに写らないのか。</b><span>見上げた建物は、写真のなかで後ろへ倒れていく。三階建てのまんなかは二階。手の届かないその高さへ、レンズだけが背伸びをする。</span></div>
+      <li><a href="/journal/laowa-24mm-tilt-shift/">
+        <span class="ph"><img class="fit" src="/journal/img/laowa-24mm-f2_1600.jpg" width="1600" height="1067" alt="" loading="eager"></span>
+        <div><time datetime="2026-12-24">2026.12.24</time><b>建物は、なぜまっすぐに写らないのか。</b><span class="tx">見上げた建物は、写真のなかで後ろへ倒れていく。三階建てのまんなかは二階。手の届かないその高さへ、レンズだけが背伸びをする。</span></div>
       </a></li>
-      <li><a class="noimg" href="/journal/nikon-z70/">
-        <div><time datetime="2026-12-23">2026.12.23</time><b>ニコン Z70は、なぜ1秒に120枚も撮るのか。</b><span>見えた、と思った瞬間には、もう過ぎている。指が間に合わなかった1秒を、カメラが先に残していたら。ニコン Z70の120枚を、公開された資料から読む。</span></div>
+      <li><a href="/journal/nikon-z70/">
+        <span class="ph"><img src="/journal/img/nikon-z70_1600.jpg" width="1600" height="900" alt="" loading="lazy"></span>
+        <div><time datetime="2026-12-23">2026.12.23</time><b>ニコン Z70は、なぜ1秒に120枚も撮るのか。</b><span class="tx">見えた、と思った瞬間には、もう過ぎている。指が間に合わなかった1秒を、カメラが先に残していたら。ニコン Z70の120枚を、公開された資料から読む。</span></div>
       </a></li>
-      <li><a class="noimg" href="/journal/oshigata/">
-        <div><time datetime="2026-12-23">2026.12.23</time><b>写真があるのに、刀はなぜ手で写されるのか。</b><span>火に焼かれて失われた刃文が、一枚の紙の上に残っていた。写真のある今も、刀はなぜ手で描かれるのか。光と刃文に向き合ってきた写真家が、押形をたどる。</span></div>
+      <li><a href="/journal/oshigata/">
+        <span class="ph word" aria-hidden="true">押形</span>
+        <div><time datetime="2026-12-23">2026.12.23</time><b>写真があるのに、刀はなぜ手で写されるのか。</b><span class="tx">火に焼かれて失われた刃文が、一枚の紙の上に残っていた。写真のある今も、刀はなぜ手で描かれるのか。光と刃文に向き合ってきた写真家が、押形をたどる。</span></div>
       </a></li>
-      <li><a class="noimg" href="/journal/hasselblad-xcd-65e/">
-        <div><time datetime="2026-12-19">2026.12.19</time><b>中判のF1.7は、何を写すのか。</b><span>ハッセルブラッドが八年ぶりに塗り替えた、最も明るい光。中判F1.7の浅いピントが溶かす柔らかな世界と、その先に広がる表現の自由を静かに紐解く一編。</span></div>
+      <li><a href="/journal/hasselblad-xcd-65e/">
+        <span class="ph"><img src="/journal/img/hasselblad-xcd-65e_1600.jpg" width="1600" height="768" alt="" loading="lazy"></span>
+        <div><time datetime="2026-12-19">2026.12.19</time><b>中判のF1.7は、何を写すのか。</b><span class="tx">ハッセルブラッドが八年ぶりに塗り替えた、最も明るい光。中判F1.7の浅いピントが溶かす柔らかな世界と、その先に広がる表現の自由を静かに紐解く一編。</span></div>
       </a></li>
-      <li><a class="noimg" href="/journal/x-t6-forte-chrome/">
-        <div><time datetime="2026-12-13">2026.12.13</time><b>X-T6の新しい色「FORTE CHROME」は、どんなフィルムの色か。</b><span>かつてのフィルムの記憶を宿し、X-T6に鮮やかな新色が加わった。桜や夕景を染める「FORTE CHROME」の系譜と、撮影の現場を支える確かな進化を辿る。</span></div>
+      <li><a href="/journal/x-t6-forte-chrome/">
+        <span class="ph word" lang="en" aria-hidden="true">FORTE CHROME</span>
+        <div><time datetime="2026-12-13">2026.12.13</time><b>X-T6の新しい色「FORTE CHROME」は、どんなフィルムの色か。</b><span class="tx">かつてのフィルムの記憶を宿し、X-T6に鮮やかな新色が加わった。桜や夕景を染める「FORTE CHROME」の系譜と、撮影の現場を支える確かな進化を辿る。</span></div>
       </a></li>
       <li><a href="/journal/mapplethorpe-flowers/">
-        <img src="/journal/img/DSCF0040elu_1600.jpg" width="1600" height="1000" alt="" loading="lazy">
-        <div><time datetime="2026-12-13">2026.12.13</time><b>メイプルソープは、なぜ花を撮ったのか。</b><span>彫刻のような美しさと、写真で生きるための現実。過激な作風で知られるメイプルソープが花を撮り続けたその奥には、静物に向き合う者の揺るぎない覚悟が息づいていた。</span></div>
+        <span class="ph"><img src="/journal/img/DSCF0040elu_1600.jpg" width="1600" height="1000" alt="" loading="lazy"></span>
+        <div><time datetime="2026-12-13">2026.12.13</time><b>メイプルソープは、なぜ花を撮ったのか。</b><span class="tx">彫刻のような美しさと、写真で生きるための現実。過激な作風で知られるメイプルソープが花を撮り続けたその奥には、静物に向き合う者の揺るぎない覚悟が息づいていた。</span></div>
       </a></li>
     </ul>
   </div>
