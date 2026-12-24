@@ -223,8 +223,9 @@
   .jlist .ph{display:flex;align-items:center;justify-content:center;aspect-ratio:16/9;overflow:hidden;background:#fff}
   .jlist .ph img{display:block;width:100%;height:100%;object-fit:cover}
   .jlist .ph img.fit{object-fit:contain}
-  .jlist .word{background:var(--band);color:var(--sub);font-size:clamp(20px,3vw,30px);letter-spacing:.4em;text-indent:.4em;line-height:1}
-  .jlist .word[lang=en]{font-size:clamp(17px,2.4vw,24px);letter-spacing:.28em;text-indent:.28em}
+  .jlist .ph.line{border:1px solid var(--rule)}
+  .jlist .ph.dark{background:#000}
+  @media (max-width:600px){.jlist .ph.line{border-width:1px 0}}
   .jlist time{display:block;margin-top:22px;font-size:11.5px;letter-spacing:.2em;color:var(--sub)}
   .jlist b{display:block;margin:6px 0 8px;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:.12em;line-height:1.8}
   .jlist .tx{display:block;font-size:13.5px;color:var(--sub);line-height:1.9}
@@ -259,7 +260,7 @@
     </div>
     <ul class="jlist">
       <li><a href="/journal/laowa-24mm-tilt-shift/">
-        <span class="ph"><img class="fit" src="/journal/img/laowa-24mm-f2_1600.jpg" width="1600" height="1067" alt="" loading="eager"></span>
+        <span class="ph line"><img class="fit" src="/journal/img/laowa-24mm-f2_1600.jpg" width="1600" height="1067" alt="" loading="eager"></span>
         <div><time datetime="2026-12-24">2026.12.24</time><b>建物は、なぜまっすぐに写らないのか。</b><span class="tx">見上げた建物は、写真のなかで後ろへ倒れていく。三階建てのまんなかは二階。手の届かないその高さへ、レンズだけが背伸びをする。</span></div>
       </a></li>
       <li><a href="/journal/nikon-z70/">
@@ -267,7 +268,7 @@
         <div><time datetime="2026-12-23">2026.12.23</time><b>ニコン Z70は、なぜ1秒に120枚も撮るのか。</b><span class="tx">見えた、と思った瞬間には、もう過ぎている。指が間に合わなかった1秒を、カメラが先に残していたら。ニコン Z70の120枚を、公開された資料から読む。</span></div>
       </a></li>
       <li><a href="/journal/oshigata/">
-        <span class="ph word" aria-hidden="true">押形</span>
+        <span class="ph dark"><img class="fit" src="/journal/img/kawachi-kunihira_1600.jpg" width="1600" height="583" alt="" loading="lazy"></span>
         <div><time datetime="2026-12-23">2026.12.23</time><b>写真があるのに、刀はなぜ手で写されるのか。</b><span class="tx">火に焼かれて失われた刃文が、一枚の紙の上に残っていた。写真のある今も、刀はなぜ手で描かれるのか。光と刃文に向き合ってきた写真家が、押形をたどる。</span></div>
       </a></li>
       <li><a href="/journal/hasselblad-xcd-65e/">
@@ -275,11 +276,11 @@
         <div><time datetime="2026-12-19">2026.12.19</time><b>中判のF1.7は、何を写すのか。</b><span class="tx">ハッセルブラッドが八年ぶりに塗り替えた、最も明るい光。中判F1.7の浅いピントが溶かす柔らかな世界と、その先に広がる表現の自由を静かに紐解く一編。</span></div>
       </a></li>
       <li><a href="/journal/x-t6-forte-chrome/">
-        <span class="ph word" lang="en" aria-hidden="true">FORTE CHROME</span>
+        <span class="ph line"><img class="fit" src="/journal/img/fujifilm-x-t6_1600.jpg" width="1600" height="900" alt="" loading="lazy"></span>
         <div><time datetime="2026-12-13">2026.12.13</time><b>X-T6の新しい色「FORTE CHROME」は、どんなフィルムの色か。</b><span class="tx">かつてのフィルムの記憶を宿し、X-T6に鮮やかな新色が加わった。桜や夕景を染める「FORTE CHROME」の系譜と、撮影の現場を支える確かな進化を辿る。</span></div>
       </a></li>
       <li><a href="/journal/mapplethorpe-flowers/">
-        <span class="ph"><img src="/journal/img/DSCF0040elu_1600.jpg" width="1600" height="1000" alt="" loading="lazy"></span>
+        <span class="ph line"><img src="/journal/img/DSCF0040elu_1600.jpg" width="1600" height="1000" alt="" loading="lazy"></span>
         <div><time datetime="2026-12-13">2026.12.13</time><b>メイプルソープは、なぜ花を撮ったのか。</b><span class="tx">彫刻のような美しさと、写真で生きるための現実。過激な作風で知られるメイプルソープが花を撮り続けたその奥には、静物に向き合う者の揺るぎない覚悟が息づいていた。</span></div>
       </a></li>
     </ul>
