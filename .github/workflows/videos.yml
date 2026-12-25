@@ -1,9 +1,9 @@
-# AI映像制作のページの「制作した映像」を、YouTubeの再生リストに合わせて1日1回並べ直す
+# AI映像制作のページの「制作した映像」を、YouTubeのチャンネルで公開した動画に合わせて1時間に1回並べ直す
 # （NAO 2026-12-25 承認：この段だけは「上げて」なしで自動で書き換わる）
 name: videos
 on:
   schedule:
-    - cron: '17 21 * * *'   # 毎日 6:17（日本時間）
+    - cron: '23 * * * *'   # 毎時23分
   workflow_dispatch:
 permissions:
   contents: write
@@ -23,6 +23,6 @@ jobs:
             git config user.name "tokinoato-bot"
             git config user.email "bot@users.noreply.github.com"
             git add ai-movie/index.html ai-movie/videos.json
-            git commit -m "AI映像制作：制作した映像をYouTubeの再生リストに合わせて並べ直す（自動）"
+            git commit -m "AI映像制作：制作した映像をYouTubeの公開に合わせて並べ直す（自動）"
             git push
           fi

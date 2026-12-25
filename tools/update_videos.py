@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""YouTubeの再生リスト「自主制作CM」に入っている動画を、AI映像制作のページに並べ直す。
-   毎日1回、GitHub Actions（.github/workflows/videos.yml）が動かす。手で動かすとき： python3 tools/update_videos.py
-   ・サイトに出るのは、再生リストに入れた公開の動画だけ（非公開・限定公開はYouTubeの一覧に出ないので並ばない）
+"""YouTubeのチャンネルで公開した動画を、AI映像制作のページに並べ直す。
+   1時間に1回、GitHub Actions（.github/workflows/videos.yml）が動かす。手で動かすとき： python3 tools/update_videos.py
+   ・サイトに出るのは、チャンネルで公開した動画の全部（非公開・限定公開はYouTubeの一覧に出ないので並ばない）
+   ・tools/videos_config.json の playlist_id に再生リストのIDを書くと、その再生リストに入れた動画だけになる
    ・YouTubeの一覧は新しい15本までしか返さないので、前に並べた動画は覚えておく（ai-movie/videos.json）。
      サイトから外したい動画は、videos.json のその行に "hide": true を足す
    ・取りに行けなかった日は、何も変えない
@@ -15,8 +16,10 @@ NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/sche
 
 def fetch():
     if len(sys.argv) > 2 and sys.argv[1] == '--from-file': return Path(sys.argv[2]).read_bytes()   # 試し用
-    if not cfg.get('playlist_id'): print('再生リストのIDが未設定（tools/videos_config.json）。何もしません'); return None
-    url = 'https://www.youtube.com/feeds/videos.xml?playlist_id=' + cfg['playlist_id']
+    if cfg.get('playlist_id'): q = 'playlist_id=' + cfg['playlist_id']
+    elif cfg.get('channel_id'): q = 'channel_id=' + cfg['channel_id']
+    else: print('チャンネルも再生リストも未設定（tools/videos_config.json）。何もしません'); return None
+    url = 'https://www.youtube.com/feeds/videos.xml?' + q
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'tokinoato-site'}), timeout=30) as r: return r.read()
     except Exception as e: print('取りに行けませんでした：', e); return None
@@ -46,7 +49,7 @@ def main():
     block = ('' if not show else f'''
   <section class="band works" id="works"><div class="inner">
     <h2>制作した映像</h2>
-    <p class="wnote">自主制作のCMです。会社名・商品・人物は架空で、AIで制作しています。</p>
+    <p class="wnote">トキノアトが企画から制作したCMです。会社名・商品・人物は架空で、企画と表現の見本としてAIで制作しています。</p>
     <ul class="vgrid">
 {cards}
     </ul>
