@@ -227,6 +227,20 @@
   .nextlist span{display:block;font-size:13.5px;color:var(--sub)}
   .nextlist a::after{content:"→";position:absolute;right:4px;top:50%;transform:translateY(-50%);color:var(--sub);transition:transform .3s}
   .nextlist a:hover::after,.nextlist a:focus-visible::after{transform:translate(4px,-50%)}
+  /* 制作した映像（YouTubeの再生リストから自動で並ぶ。tools/update_videos.py） */
+  .works{border-bottom:1px solid var(--rule)}
+  .works h2{margin-bottom:14px}
+  .wnote{margin:0 0 32px;font-size:13px;color:var(--sub)}
+  .vgrid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:20px 16px}
+  .vgrid p{margin:10px 0 0;font-size:13px;line-height:1.7;color:var(--ink)}
+  .vplay{display:block;position:relative;width:100%;aspect-ratio:9/16;padding:0;border:0;background:#111;cursor:pointer;overflow:hidden}
+  .vplay img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .vplay iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .vmark{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(20,22,26,.62)}
+  .vmark::after{content:"";position:absolute;left:22px;top:17px;border-style:solid;border-width:11px 0 11px 17px;border-color:transparent transparent transparent #fff}
+  .vplay:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+  .wmore{margin:32px 0 0;font-size:14px}
+  @media (min-width:720px){.vgrid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -254,6 +268,16 @@
     <p class="kw" style="margin-top:28px;font-size:13px;letter-spacing:.18em;color:var(--sub)">生成AI ／ 実写 × AI ／ 縦型動画 ／ ショート動画 ／ SNS広告用の動画</p>
   </div></section>
 
+  <!--videos:start-->
+  <section class="band works" id="works"><div class="inner">
+    <h2>制作した映像</h2>
+    <p class="wnote">自主制作のCMです。会社名・商品・人物は架空で、AIで制作しています。</p>
+    <ul class="vgrid">
+      <li><button class="vplay" type="button" data-id="UAFYZFW-2Sk" aria-label="再生：「だれも気づかない。」部品メーカーの採用CM"><img loading="lazy" width="270" height="480" alt="" src="https://i.ytimg.com/vi/UAFYZFW-2Sk/oar2.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/UAFYZFW-2Sk/hqdefault.jpg'"><span class="vmark" aria-hidden="true"></span></button><p>「だれも気づかない。」部品メーカーの採用CM</p></li>
+    </ul>
+    <p class="wmore"><a href="https://www.youtube.com/@tokinoato_jp" target="_blank" rel="noopener">YouTubeで全部見る</a></p>
+  </div></section>
+  <!--videos:end-->
   <section class="band"><div class="inner">
     <h2>実写とAIを、<br>使い分けます。</h2>
     <p>撮ったほうがよいものは、撮ります。<br>AIが向くところには、生成AIを使います。</p>
@@ -296,5 +320,12 @@
   <p lang="en">Photography &amp; AI Movie</p>
 </footer>
 
+<script>
+/* 制作した映像：カードを押したら、その場でYouTubeの動画を読み込んで再生する（押すまでは読み込まない） */
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.vplay');if(!b||b.querySelector('iframe'))return;
+ var id=b.getAttribute('data-id');if(!/^[A-Za-z0-9_-]{11}$/.test(id))return;var f=document.createElement('iframe');
+ f.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0';f.title=b.getAttribute('aria-label')||'動画';
+ f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;b.innerHTML='';b.appendChild(f);});
+</script>
 </body>
 </html>
