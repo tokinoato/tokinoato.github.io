@@ -7,7 +7,7 @@
      サイトから外したい動画は、videos.json のその行に "hide": true を足す
    ・取りに行けなかった日は、何も変えない
 """
-import json, re, sys, html, urllib.request, xml.etree.ElementTree as ET
+import json, re, sys, html, time, urllib.request, xml.etree.ElementTree as ET
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 cfg = json.loads((ROOT/'tools/videos_config.json').read_text(encoding='utf-8'))
@@ -16,19 +16,26 @@ NS = {'a': 'http://www.w3.org/2005/Atom', 'yt': 'http://www.youtube.com/xml/sche
 
 def fetch():
     if len(sys.argv) > 2 and sys.argv[1] == '--from-file': return Path(sys.argv[2]).read_bytes()   # 試し用
-    if cfg.get('playlist_id'): q = 'playlist_id=' + cfg['playlist_id']
-    elif cfg.get('channel_id'): q = 'channel_id=' + cfg['channel_id']
+    qs = []
+    if cfg.get('playlist_id'): qs.append('playlist_id=' + cfg['playlist_id'])
+    elif cfg.get('channel_id'):                       # チャンネルの一覧と、同じ中身の「アップロード」の一覧の2通りを試す
+        qs += ['channel_id=' + cfg['channel_id'], 'playlist_id=UU' + cfg['channel_id'][2:]]
     else: print('チャンネルも再生リストも未設定（tools/videos_config.json）。何もしません'); return None
-    url = 'https://www.youtube.com/feeds/videos.xml?' + q
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': 'tokinoato-site'}), timeout=30) as r: return r.read()
-    except Exception as e: print('取りに行けませんでした：', e); return None
+    for n in range(3):                                # YouTubeの一覧はときどき落ちるので、間をあけて3回まで
+        for q in qs:
+            try:
+                with urllib.request.urlopen(urllib.request.Request('https://www.youtube.com/feeds/videos.xml?' + q, headers={'User-Agent': 'Mozilla/5.0 (compatible; tokinoato-site)'}), timeout=30) as r: return r.read()
+            except Exception as e: print('取りに行けませんでした：', q.split('=')[0], e)
+        time.sleep(20)
+    return None
 
 def short(t):                       # サイトに出す題は、最初の「｜」の前まで
     return re.split(r'[｜|]', t)[0].strip()
 
 def main():
-    raw = fetch()
+    if len(sys.argv) > 3 and sys.argv[1] == '--add':     # 手で1本足す： --add 動画ID "題名" 2026-12-25
+        raw = ('<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns="http://www.w3.org/2005/Atom"><entry><yt:videoId>%s</yt:videoId><title>%s</title><published>%s</published></entry></feed>' % (sys.argv[2], html.escape(sys.argv[3]), sys.argv[4] if len(sys.argv) > 4 else '')).encode()
+    else: raw = fetch()
     if raw is None: return
     try: feed = ET.fromstring(raw)
     except ET.ParseError as e: print('一覧が読めませんでした：', e); return
